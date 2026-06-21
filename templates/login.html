@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - TrekFlow{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(rgba(45, 44, 44, 0.181), rgba(74, 72, 72, 0.621)), 
+                     no-repeat center center fixed;
+        background-size: cover;
+        background-position: center;
+        color: #ffffff;
+    }
+    .navbar-adventure {
+        background: rgba(10, 9, 9, 0.977);
+        backdrop-filter: blur(10px);
+        box-shadow: none;
+    }
+    .glass-container{
+        background: rgba(255, 255, 255,0.15);
+        backdrop-filter: blue(15px);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25)
+    }
+    .form-control: focus{
+        border-color: #198754;
+        box-shadow: 0 0 12px rgba(25,135,84,0.4);
+    }
+    
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-6">
+        <div class="card glass-container p-4 border-0">
+            <div class="card-body text-dark">
+                <div class="text-center mb-4">
+                    
+                    <h2 class="fw-bold mt-2 text-dark">Welcome</h2>
+                    
+                </div>
+                
+                <form action="{{ url_for('login') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                            <input type="text" class="form-control form-control-adventure border-start-0 bg-light" id="username" name="username" placeholder="Enter username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                            <input type="password" class="form-control form-control-adventure border-start-0 bg-light" id="password" name="password" placeholder="Enter password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-adventure-primary btn-lg">
+                            Login
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p class="mb-0 text-muted">Don't have an account? <a href="{{ url_for('register') }}" class="text-success fw-bold text-decoration-none">Register here</a></p>
+                </div>
+                
+                <hr class="my-4 text-muted">
+                
+                <!-- Quick Seeding Help for Viva presentations -->
+                <div class="p-3 bg-light rounded-3" style="border: 1px dashed rgba(27, 59, 43, 0.2);">
+                    
+                    <ul class="mb-0 ps-3 text-muted" style="font-size: 0.8rem; line-height: 1.4;">
+                        <li><strong>Admin:</strong> admin / admin</li>
+                        <li><strong>Staff:</strong> staff1 / password123</li>
+                        <li><strong>Trekker:</strong> trekker / password123</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

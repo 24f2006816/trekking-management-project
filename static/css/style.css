@@ -1,0 +1,275 @@
+/* ---------------------------------------------------------
+   Trekking Management Application - Premium Theme
+   --------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-forest: #1b3b2b;
+    --emerald-green: #2e7d32;
+    --mint-accent: #a5d6a7;
+    --campfire-orange: #e67e22;
+    --dark-bg: #121814;
+    --light-bg: #f5f8f6;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    --card-hover-shadow: 0 15px 35px rgba(27, 59, 43, 0.15);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Premium Navbar */
+.navbar-adventure {
+    background: linear-gradient(135deg, var(--primary-forest) 0%, #0d1e15 100%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+.navbar-adventure .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+.navbar-adventure .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+.navbar-adventure .nav-link:hover {
+    color: var(--mint-accent) !important;
+}
+
+/* Glassmorphism Containers (Login / Register) */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+/* Landing / Login Layout */
+.adventure-auth-body {
+    background: linear-gradient(rgba(27, 59, 43, 0.8), rgba(18, 24, 20, 0.95)), 
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1470') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Standard Buttons with Transitions */
+.btn-adventure-primary {
+    background-color: var(--primary-forest);
+    border-color: var(--primary-forest);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.btn-adventure-primary:hover {
+    background-color: var(--emerald-green);
+    border-color: var(--emerald-green);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.btn-adventure-secondary {
+    background-color: var(--campfire-orange);
+    border-color: var(--campfire-orange);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.btn-adventure-secondary:hover {
+    background-color: #d35400;
+    border-color: #d35400;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+/* Trek Cards */
+.trek-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+.trek-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.trek-card-header {
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(27, 59, 43, 0.1) 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+.trek-card-body {
+    padding: 20px;
+}
+
+/* Badge Styling */
+.badge-difficulty-easy {
+    background-color: rgba(46, 125, 50, 0.1);
+    color: var(--emerald-green);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+.badge-difficulty-moderate {
+    background-color: rgba(230, 126, 34, 0.1);
+    color: var(--campfire-orange);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+.badge-difficulty-hard {
+    background-color: rgba(211, 47, 47, 0.1);
+    color: #d32f2f;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+.badge-status-open {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-weight: 600;
+}
+.badge-status-closed {
+    background-color: #ffebee;
+    color: #c62828;
+    font-weight: 600;
+}
+.badge-status-approved {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    font-weight: 600;
+}
+.badge-status-pending {
+    background-color: #fff8e1;
+    color: #f57f17;
+    font-weight: 600;
+}
+.badge-status-completed {
+    background-color: #ede7f6;
+    color: #4527a0;
+    font-weight: 600;
+}
+
+/* Statistics Progress Bars (CSS-only charts) */
+.stat-progress-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+}
+.stat-bar-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+.custom-progress {
+    height: 12px;
+    border-radius: 6px;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+.custom-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald-green) 0%, var(--primary-forest) 100%);
+    border-radius: 6px;
+    transition: width 1s ease-in-out;
+}
+
+/* Form Styles */
+.form-control-adventure {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 12px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control-adventure:focus {
+    border-color: var(--emerald-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+    outline: 0;
+}
+
+.form-select-adventure {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 12px 16px;
+    height: auto;
+}
+
+/* Dashboard Layout Headers */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--primary-forest) 0%, #2e7d32 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--card-shadow);
+}
+
+.dashboard-stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: none;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+}
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+}
+.stat-icon {
+    font-size: 2.5rem;
+    color: var(--emerald-green);
+    opacity: 0.8;
+}
+
+/* Table Design */
+.adventure-table {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+.adventure-table th {
+    background-color: rgba(27, 59, 43, 0.04);
+    color: var(--primary-forest);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.adventure-table td {
+    vertical-align: middle;
+}
+
+footer {
+    background-color: #0d1e15;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: auto;
+}

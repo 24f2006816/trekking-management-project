@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Staff Panel - TrekFlow{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="dashboard-header">
+            <h1 class="fw-bold mb-1">Staff Dashboard</h1>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 mb-4">
+        <h3 class="fw-bold text-success mb-4">Your Assigned Treks</h3>
+    </div>
+</div>
+
+<div class="row">
+    {% for item in treks_with_participants %}
+        <div class="col-lg-6 mb-4">
+            <div class="card trek-card h-100 border-0">
+                <div class="trek-card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="fw-bold text-success mb-1">{{ item.trek.name }}</h4>
+                        <span class="text-muted" style="font-size: 0.9rem;">
+                            {{ item.trek.location }}
+                        </span>
+                    </div>
+                    <div>
+                        {% if item.trek.status == 'Open' %}
+                            <span class="badge badge-status-open px-2.5 py-1.5 rounded-pill">Open</span>
+                        {% elif item.trek.status == 'Closed' %}
+                            <span class="badge badge-status-closed px-2.5 py-1.5 rounded-pill">Closed</span>
+                        {% elif item.trek.status == 'Approved' %}
+                            <span class="badge badge-status-approved px-2.5 py-1.5 rounded-pill">Approved</span>
+                        {% elif item.trek.status == 'Pending' %}
+                            <span class="badge badge-status-pending px-2.5 py-1.5 rounded-pill">Pending</span>
+                        {% else %}
+                            <span class="badge badge-status-completed px-2.5 py-1.5 rounded-pill">Completed</span>
+                        {% endif %}
+                    </div>
+                </div>               
+                <div class="trek-card-body">
+                    <div class="row mb-4 text-center">
+                        <div class="col-4 border-end">
+                            <span class="text-muted d-block" style="font-size: 0.8rem;">Difficulty</span>
+                            <strong class="text-dark">{{ item.trek.difficulty }}</strong>
+                        </div>
+                        <div class="col-4 border-end">
+                            <span class="text-muted d-block" style="font-size: 0.8rem;">Duration</span>
+                            <strong class="text-dark">{{ item.trek.duration }} Days</strong>
+                        </div>
+                        <div class="col-4">
+                            <span class="text-muted d-block" style="font-size: 0.8rem;">Registered</span>
+                            <strong class="text-success">{{ item.count }} Users</strong>
+                        </div>
+                    </div>
+                    <form action="{{ url_for('update_trek_staff', id=item.trek.id) }}" method="POST" class="p-3 bg-light rounded-3 mb-4">
+                        <h6 class="fw-bold text-success mb-3"> Update Status & Slots</h6>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-5">
+                                <label for="slots-{{ item.trek.id }}" class="form-label mb-1" style="font-size: 0.8rem; font-weight: 600;">Available Slots</label>
+                                <input type="number" class="form-control form-control-adventure py-1.5" id="slots-{{ item.trek.id }}" name="available_slots" min="0" max="100" value="{{ item.trek.available_slots }}" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="status-{{ item.trek.id }}" class="form-label mb-1" style="font-size: 0.8rem; font-weight: 600;">Trek Status</label>
+                                <select class="form-select form-select-adventure py-1.5" id="status-{{ item.trek.id }}" name="status" required>
+                                    <option value="Approved" {% if item.trek.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                    <option value="Open" {% if item.trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                    <option value="Closed" {% if item.trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                    <option value="Completed" {% if item.trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-grid">
+                                <button type="submit" class="btn btn-adventure-primary py-1.5 px-2">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Participant Roster -->
+                    <h6 class="fw-bold text-success mb-3"></i> Registered Participants List</h6>
+                    {% if item.bookings %}
+                        <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                            <table class="table table-sm table-hover align-middle mb-0" style="font-size: 0.85rem;">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Contact Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for booking in item.bookings %}
+                                        <tr>
+                                            <td><strong>{{ booking.user.name }}</strong></td>
+                                            <td><code>{{ booking.user.username }}</code></td>
+                                            <td>{{ booking.user.contact }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-3 bg-light rounded-3 mb-0" style="font-size: 0.85rem;"> No users registered for this trek yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm p-5 text-center text-muted">
+                <i class="fa-solid fa-person-hiking mb-3 text-success-subtle" style="font-size: 4rem;"></i>
+                <h4 class="fw-bold text-dark">No treks assigned yet</h4>
+                <p>Contact the administrator to assign you trek routes to guide.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
