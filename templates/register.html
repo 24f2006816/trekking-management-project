@@ -7,9 +7,6 @@
     body {
         background: linear-gradient(rgba(45, 44, 44, 0.181), rgba(74, 72, 72, 0.621)), 
                      no-repeat center center fixed;
-        background-size: cover;
-        background-position: center;
-        color: #ffffff;
     }
     .navbar-adventure {
         background: rgba(0, 0, 0, 0.982);
@@ -30,8 +27,8 @@
             <div class="card-body text-dark">
                 <div class="text-center mb-4">
                     <h2 class="fw-bold mt-2 text-success">Create Account</h2>
-                    
                 </div>
+                
                 
                 <form action="{{ url_for('register') }}" method="POST">
                     <div class="mb-3">
@@ -41,17 +38,30 @@
                         </div>
                     </div>
 
+
                     <div class="mb-3">
                         <label for="username" class="form-label fw-semibold">Username</label>
                         <div class="input-group">
                             <input type="text" class="form-control form-control-adventure bg-light" id="username" name="username" placeholder="Choose a username" required>
                         </div>
                     </div>
+
                     
                     <div class="mb-3">
                         <label for="contact" class="form-label fw-semibold">Contact Details</label>
                         <div class="input-group">
                             <input type="tel" class="form-control form-control-adventure  bg-light" id="contact" name="contact" placeholder="Mobile or Email address" required>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label fw-semibold">Join As</label>
+                        <div class="input-group">
+                            <select class="form-select form-select-adventure bg-light" id="role" name="role" required>
+                                <option value="trekker" selected>Trekker (User)</option>
+                                <option value="staff">Trek Staff</option>
+                            </select>
                         </div>
                     </div>
 
@@ -61,6 +71,7 @@
                             <input type="password" class="form-control form-control-adventure bg-light" id="password" name="password" placeholder="Create a password" required>
                         </div>
                     </div>
+
                     
                     <div class="d-grid mb-3">
                         <button type="submit" class="btn btn-adventure-primary btn-lg">
@@ -68,6 +79,7 @@
                         </button>
                     </div>
                 </form>
+                
                 
                 <div class="text-center mt-4">
                     <p class="mb-0 text-muted">Already have an account ? <a href="{{ url_for('login') }}" class="text-success fw-bold text-decoration-none">Login here</a></p>

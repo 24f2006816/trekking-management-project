@@ -4,6 +4,7 @@
 
 {% block content %}
 
+
 <div class="row mb-4">
     <div class="col-12">
         <div class="dashboard-header d-flex flex-column flex-md-row justify-content-between align-items-md-center">
@@ -14,40 +15,41 @@
                 <button class="btn btn-adventure-secondary" data-bs-toggle="modal" data-bs-target="#addTrekModal">
                      Add New Trek
                 </button>
-                <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#addStaffModal" style="border-radius: 8px;">
-                    Add Trek Staff
-                </button>
             </div>
         </div>
     </div>
 </div>
 
+
+
 <div class="row mb-5">
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
-                <span class="text-muted fw-semibold">Total Treks </span>
+                <span class="fw-bold">Total Treks </span>
                 <h2 class="fw-bold mt-1 text-success">{{ total_treks }}</h2>
             </div>
             
         </div>
     </div>
+
+
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
-                <span class="text-muted fw-semibold">Active Staff & Trekkers</span>
+                <span class="fw-bold">Active Staff & Trekkers</span>
                 <h2 class="fw-bold mt-1 text-success">{{ total_users_staff }}</h2>
             </div>
-            
         </div>
+
+
     </div>
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
-                <span class="text-muted fw-semibold">Total Bookings</span>
+                <span class=" fw-bold">Total Bookings</span>
                 <h2 class="fw-bold mt-1 text-success">{{ total_bookings }}</h2>
             </div>
-            
         </div>
     </div>
 </div>
@@ -59,16 +61,29 @@
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white border-0 pt-4 px-4">
                 <ul class="nav nav-tabs card-header-tabs" id="adminTabs" role="tablist">
+
+
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active fw-bold text-success" id="treks-tab" data-bs-toggle="tab" data-bs-target="#treks-pane" type="button" role="tab" aria-controls="treks-pane" aria-selected="true">
                              Trek Routes
                         </button>
                     </li>
+                    
+
                     <li class="nav-item" role="presentation">
                         <button class="nav-link fw-bold text-success" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab" aria-controls="users-pane" aria-selected="false">
-                            Users & Staff
+                            Trekkers 
                         </button>
                     </li>
+
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold text-success" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff-pane" type="button" role="tab" aria-controls="staff-pane" aria-selected="false">
+                            Trek Staff
+                        </button>
+                    </li>
+
+                    
                     <li class="nav-item" role="presentation">
                         <button class="nav-link fw-bold text-success" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-pane" type="button" role="tab" aria-controls="bookings-pane" aria-selected="false">
                              Booking History
@@ -76,7 +91,10 @@
                     </li>
                 </ul>
             </div>
+
+
             
+
             <div class="card-body p-4">
                 <div class="tab-content" id="adminTabsContent">
                     
@@ -93,7 +111,10 @@
                                 {% endif %}
                             </form>
                         </div>
+
+
                         
+
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -172,21 +193,26 @@
                             </table>
                         </div>
                     </div>
+
+
+                    
+
                     
                     <div class="tab-pane fade" id="users-pane" role="tabpanel" aria-labelledby="users-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                            <h4 class="fw-bold mb-0 text-success">Manage Users & Staff Members</h4>
+                            <h4 class="fw-bold mb-0 text-success">Manage Trekkers </h4>
                             
-                            <!-- Search Users Form -->
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
-                                <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search User Name or ID..." value="{{ user_q }}">
+                                <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Trekker..." value="{{ user_q }}">
                                 <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 {% if user_q %}
                                     <a href="{{ url_for('admin_dashboard', trek_q=trek_q) }}" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i></a>
                                 {% endif %}
                             </form>
                         </div>
+
+
                         
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
@@ -195,25 +221,17 @@
                                         <th>ID</th>
                                         <th>Name</th>
                                         <th>Username</th>
-                                        <th>Role</th>
                                         <th>Contact Details</th>
                                         <th>Status</th>
                                         <th class="text-center">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for user in admin_users %}
+                                    {% for user in admin_trekkers %}
                                         <tr>
                                             <td><strong>{{ user.id }}</strong></td>
                                             <td><span class="fw-semibold text-dark">{{ user.name }}</span></td>
                                             <td><code>{{ user.username }}</code></td>
-                                            <td>
-                                                {% if user.role == 'staff' %}
-                                                    <span class="badge bg-success px-2 py-1">Staff</span>
-                                                {% else %}
-                                                    <span class="badge bg-secondary px-2 py-1">Trekker</span>
-                                                {% endif %}
-                                            </td>
                                             <td>{{ user.contact or 'N/A' }}</td>
                                             <td>
                                                 {% if user.is_active %}
@@ -238,7 +256,7 @@
                                         </tr>
                                     {% else %}
                                         <tr>
-                                            <td colspan="7" class="text-center text-muted py-4">No users or staff members found.</td>
+                                            <td colspan="6" class="text-center text-muted py-4">No trekkers found.</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -246,8 +264,117 @@
                         </div>
                     </div>
 
+
+
+                    <div class="tab-pane fade" id="staff-pane" role="tabpanel" aria-labelledby="staff-tab" tabindex="0">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                            <h4 class="fw-bold mb-0 text-success">Manage Trek Staff</h4>
+                            
+                            <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
+                                <input type="hidden" name="trek_q" value="{{ trek_q }}">
+                                <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Staff..." value="{{ user_q }}">
+                                <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                {% if user_q %}
+                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q) }}" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i></a>
+                                {% endif %}
+                            </form>
+                        </div>
+
+                        
+                        <h5 class="fw-bold text-success mb-3">Registration Requests (Pending Approval)</h5>
+                        <div class="table-responsive mb-5">
+                            <table class="table adventure-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Contact Details</th>
+                                        <th>Status</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% set pending_count = namespace(value=0) %}
+                                    {% for user in admin_staff if not user.is_active %}
+                                        {% set pending_count.value = pending_count.value + 1 %}
+                                        <tr>
+                                            <td><strong>{{ user.id }}</strong></td>
+                                            <td><span class="fw-semibold text-dark">{{ user.name }}</span></td>
+                                            <td><code>{{ user.username }}</code></td>
+                                            <td>{{ user.contact or 'N/A' }}</td>
+                                            <td>
+                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 rounded-pill">Pending Approval</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <form action="{{ url_for('toggle_user_status', id=user.id) }}" method="POST">
+                                                    <button type="submit" class="btn btn-sm btn-success" style="border-radius: 6px;">
+                                                          Approve & Activate
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    {% if pending_count.value == 0 %}
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">No pending staff registration requests.</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+
+
+
+                        
+                        <h5 class="fw-bold text-success mb-3">Approved Trek Staff</h5>
+                        <div class="table-responsive">
+                            <table class="table adventure-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Contact Details</th>
+                                        <th>Status</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% set approved_count = namespace(value=0) %}
+                                    {% for user in admin_staff if user.is_active %}
+                                        {% set approved_count.value = approved_count.value + 1 %}
+                                        <tr>
+                                            <td><strong>{{ user.id }}</strong></td>
+                                            <td><span class="fw-semibold text-dark">{{ user.name }}</span></td>
+                                            <td><code>{{ user.username }}</code></td>
+                                            <td>{{ user.contact or 'N/A' }}</td>
+                                            <td>
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">Active</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <form action="{{ url_for('toggle_user_status', id=user.id) }}" method="POST">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 6px;">
+                                                         Deactivate / Blacklist
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    {% if approved_count.value == 0 %}
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">No approved trek staff members found.</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+
                     <div class="tab-pane fade" id="bookings-pane" role="tabpanel" aria-labelledby="bookings-tab" tabindex="0">
-                        <h4 class="fw-bold mb-4 text-success">Complete Historical Booking Records</h4>
+                        <h4 class="fw-bold mb-4 text-success">Booking Records</h4>
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -287,12 +414,14 @@
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+
+
 
 <div class="modal fade" id="addTrekModal" tabindex="-1" aria-labelledby="addTrekModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -303,14 +432,22 @@
             </div>
             <form action="{{ url_for('add_trek') }}" method="POST">
                 <div class="modal-body p-4 text-start">
+
+
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Trek Name</label>
                         <input type="text" class="form-control form-control-adventure" id="name" name="name" placeholder="e.g. Kedarkantha Trek" required>
                     </div>
+
+
                     <div class="mb-3">
                         <label for="location" class="form-label fw-semibold">Location</label>
                         <input type="text" class="form-control form-control-adventure" id="location" name="location" placeholder="e.g. Uttarkashi, Uttarakhand" required>
                     </div>
+
+
+                    
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="difficulty" class="form-label fw-semibold">Difficulty</label>
@@ -320,16 +457,25 @@
                                 <option value="Hard">Hard</option>
                             </select>
                         </div>
+
+
+
                         <div class="col-md-6 mb-3">
                             <label for="duration" class="form-label fw-semibold">Duration (Days)</label>
                             <input type="number" class="form-control form-control-adventure" id="duration" name="duration" min="1" max="30" value="5" required>
                         </div>
                     </div>
+
+
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="available_slots" class="form-label fw-semibold">Initial Slots</label>
                             <input type="number" class="form-control form-control-adventure" id="available_slots" name="available_slots" min="1" max="100" value="15" required>
                         </div>
+
+
+
                         <div class="col-md-6 mb-3">
                             <label for="status" class="form-label fw-semibold">Trek Status</label>
                             <select class="form-select form-select-adventure" id="status" name="status" required>
@@ -341,6 +487,9 @@
                             </select>
                         </div>
                     </div>
+
+
+
                     <div class="mb-3">
                         <label for="staff_id" class="form-label fw-semibold">Assign Trek Staff</label>
                         <select class="form-select form-select-adventure" id="staff_id" name="staff_id">
@@ -350,6 +499,9 @@
                             {% endfor %}
                         </select>
                     </div>
+
+
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="start_date" class="form-label fw-semibold">Start Date</label>
@@ -361,49 +513,17 @@
                         </div>
                     </div>
                 </div>
+
+
+
                 <div class="modal-footer border-0 p-3 bg-light" style="border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-adventure-primary">Create Route</button>
+                    <button type="submit" class="btn btn-adventure-secondary">Create Route</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- MODAL: ADD STAFF -->
-<div class="modal fade" id="addStaffModal" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
-            <div class="modal-header bg-success text-white py-3" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
-                <h5 class="modal-title fw-bold" id="addStaffModalLabel">Add Trek Staff Profile</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form action="{{ url_for('add_staff') }}" method="POST">
-                <div class="modal-body p-4 text-start">
-                    <div class="mb-3">
-                        <label for="staff_name" class="form-label fw-semibold">Full Name</label>
-                        <input type="text" class="form-control form-control-adventure" id="staff_name" name="name" placeholder="Amit Sharma" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="staff_username" class="form-label fw-semibold">Username</label>
-                        <input type="text" class="form-control form-control-adventure" id="staff_username" name="username" placeholder="e.g. amit_sharma" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="staff_contact" class="form-label fw-semibold">Contact Details</label>
-                        <input type="text" class="form-control form-control-adventure" id="staff_contact" name="contact" placeholder="Mobile Number or Email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="staff_password" class="form-label fw-semibold">Password</label>
-                        <input type="password" class="form-control form-control-adventure" id="staff_password" name="password" placeholder="Create a temporary password" required>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 p-3 bg-light" style="border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-adventure-primary">Save Profile</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 {% endblock %}
