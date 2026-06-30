@@ -1,10 +1,6 @@
 {% extends 'base.html' %}
-
 {% block title %}Admin Dashboard - TrekFlow{% endblock %}
-
 {% block content %}
-
-
 <div class="row mb-4">
     <div class="col-12">
         <div class="dashboard-header d-flex flex-column flex-md-row justify-content-between align-items-md-center">
@@ -19,89 +15,65 @@
         </div>
     </div>
 </div>
-
-
-
 <div class="row mb-5">
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
                 <span class="fw-bold">Total Treks </span>
-                <h2 class="fw-bold mt-1 text-success">{{ total_treks }}</h2>
+                <h2 class="fw-bold mt-1 text-primary">{{ total_treks }}</h2>
             </div>
-            
         </div>
     </div>
-
-
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
                 <span class="fw-bold">Active Staff & Trekkers</span>
-                <h2 class="fw-bold mt-1 text-success">{{ total_users_staff }}</h2>
+                <h2 class="fw-bold mt-1 text-primary">{{ total_users_staff }}</h2>
             </div>
         </div>
-
-
     </div>
     <div class="col-md-4 mb-3 mb-md-0">
         <div class="dashboard-stat-card">
             <div>
                 <span class=" fw-bold">Total Bookings</span>
-                <h2 class="fw-bold mt-1 text-success">{{ total_bookings }}</h2>
+                <h2 class="fw-bold mt-1 text-primary">{{ total_bookings }}</h2>
             </div>
         </div>
     </div>
 </div>
-
-
 
 <div class="row mb-5">
     <div class="col-12">
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white border-0 pt-4 px-4">
                 <ul class="nav nav-tabs card-header-tabs" id="adminTabs" role="tablist">
-
-
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active fw-bold text-success" id="treks-tab" data-bs-toggle="tab" data-bs-target="#treks-pane" type="button" role="tab" aria-controls="treks-pane" aria-selected="true">
+                        <button class="nav-link active fw-bold text-primary" id="treks-tab" data-bs-toggle="tab" data-bs-target="#treks-pane" type="button" role="tab" aria-controls="treks-pane" aria-selected="true">
                              Trek Routes
                         </button>
                     </li>
-                    
-
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-success" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab" aria-controls="users-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab" aria-controls="users-pane" aria-selected="false">
                             Trekkers 
                         </button>
                     </li>
-
-
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-success" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff-pane" type="button" role="tab" aria-controls="staff-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff-pane" type="button" role="tab" aria-controls="staff-pane" aria-selected="false">
                             Trek Staff
                         </button>
                     </li>
-
-                    
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-success" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-pane" type="button" role="tab" aria-controls="bookings-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-pane" type="button" role="tab" aria-controls="bookings-pane" aria-selected="false">
                              Booking History
                         </button>
                     </li>
                 </ul>
             </div>
-
-
-            
-
             <div class="card-body p-4">
                 <div class="tab-content" id="adminTabsContent">
-                    
                     <div class="tab-pane fade show active" id="treks-pane" role="tabpanel" aria-labelledby="treks-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                            <h4 class="fw-bold mb-0 text-success">Manage Treks</h4>
-                            
+                            <h4 class="fw-bold mb-0 text-primary">Manage Treks</h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
                                 <input type="hidden" name="user_q" value="{{ user_q }}">
                                 <input type="text" name="trek_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Trek Name or ID..." value="{{ trek_q }}">
@@ -111,10 +83,6 @@
                                 {% endif %}
                             </form>
                         </div>
-
-
-                        
-
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -147,7 +115,7 @@
                                                 {% endif %}
                                             </td>
                                             <td>{{ trek.duration }} Days</td>
-                                            <td><strong class="text-success">{{ trek.available_slots }}</strong> slots</td>
+                                            <td><strong class="text-primary">{{ trek.available_slots }}</strong> slots</td>
                                             <td>
                                                 {% if trek.staff %}
                                                     <span class="text-muted">{{ trek.staff.name }}</span>
@@ -173,7 +141,7 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex justify-content-center gap-1">
-                                                    <a href="{{ url_for('edit_trek', id=trek.id) }}" class="btn btn-sm btn-outline-success">
+                                                    <a href="{{ url_for('edit_trek', id=trek.id) }}" class="btn btn-sm btn-outline-primary">
                                                          Edit
                                                     </a>
                                                     <form action="{{ url_for('delete_trek', id=trek.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this trek? This will remove all associated bookings.');">
@@ -193,15 +161,9 @@
                             </table>
                         </div>
                     </div>
-
-
-                    
-
-                    
                     <div class="tab-pane fade" id="users-pane" role="tabpanel" aria-labelledby="users-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                            <h4 class="fw-bold mb-0 text-success">Manage Trekkers </h4>
-                            
+                            <h4 class="fw-bold mb-0 text-primary">Manage Trekkers </h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
                                 <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Trekker..." value="{{ user_q }}">
@@ -211,9 +173,6 @@
                                 {% endif %}
                             </form>
                         </div>
-
-
-                        
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -235,7 +194,7 @@
                                             <td>{{ user.contact or 'N/A' }}</td>
                                             <td>
                                                 {% if user.is_active %}
-                                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">Active</span>
+                                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill">Active</span>
                                                 {% else %}
                                                     <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 rounded-pill">Blacklisted</span>
                                                 {% endif %}
@@ -244,10 +203,10 @@
                                                 <form action="{{ url_for('toggle_user_status', id=user.id) }}" method="POST">
                                                     {% if user.is_active %}
                                                         <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 6px;">
-                                                             Blacklist / Deactivate
+                                                             Blacklist 
                                                         </button>
                                                     {% else %}
-                                                        <button type="submit" class="btn btn-sm btn-outline-success" style="border-radius: 6px;">
+                                                        <button type="submit" class="btn btn-sm btn-outline-primary" style="border-radius: 6px;">
                                                              Activate Account
                                                         </button>
                                                     {% endif %}
@@ -263,13 +222,9 @@
                             </table>
                         </div>
                     </div>
-
-
-
                     <div class="tab-pane fade" id="staff-pane" role="tabpanel" aria-labelledby="staff-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                            <h4 class="fw-bold mb-0 text-success">Manage Trek Staff</h4>
-                            
+                            <h4 class="fw-bold mb-0 text-primary">Manage Trek Staff</h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
                                 <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Staff..." value="{{ user_q }}">
@@ -279,9 +234,7 @@
                                 {% endif %}
                             </form>
                         </div>
-
-                        
-                        <h5 class="fw-bold text-success mb-3">Registration Requests (Pending Approval)</h5>
+                        <h5 class="fw-bold text-primary mb-3">Registration Requests (Pending Approval)</h5>
                         <div class="table-responsive mb-5">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -308,8 +261,8 @@
                                             </td>
                                             <td class="text-center">
                                                 <form action="{{ url_for('toggle_user_status', id=user.id) }}" method="POST">
-                                                    <button type="submit" class="btn btn-sm btn-success" style="border-radius: 6px;">
-                                                          Approve & Activate
+                                                    <button type="submit" class="btn btn-sm btn-primary" style="border-radius: 6px;">
+                                                          Approve 
                                                     </button>
                                                 </form>
                                             </td>
@@ -323,11 +276,7 @@
                                 </tbody>
                             </table>
                         </div>
-
-
-
-                        
-                        <h5 class="fw-bold text-success mb-3">Approved Trek Staff</h5>
+                        <h5 class="fw-bold text-primary mb-3">Approved Trek Staff</h5>
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -350,12 +299,12 @@
                                             <td><code>{{ user.username }}</code></td>
                                             <td>{{ user.contact or 'N/A' }}</td>
                                             <td>
-                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">Active</span>
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill">Active</span>
                                             </td>
                                             <td class="text-center">
                                                 <form action="{{ url_for('toggle_user_status', id=user.id) }}" method="POST">
                                                     <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 6px;">
-                                                         Deactivate / Blacklist
+                                                         Blacklist
                                                     </button>
                                                 </form>
                                             </td>
@@ -370,11 +319,8 @@
                             </table>
                         </div>
                     </div>
-
-
-
                     <div class="tab-pane fade" id="bookings-pane" role="tabpanel" aria-labelledby="bookings-tab" tabindex="0">
-                        <h4 class="fw-bold mb-4 text-success">Booking Records</h4>
+                        <h4 class="fw-bold mb-4 text-primary">Booking Records</h4>
                         <div class="table-responsive">
                             <table class="table adventure-table align-middle">
                                 <thead>
@@ -397,7 +343,7 @@
                                             <td>{{ booking.booking_date }}</td>
                                             <td>
                                                 {% if booking.status == 'Booked' %}
-                                                    <span class="badge bg-success-subtle text-success border border-success px-2 py-1 rounded-pill">Confirmed</span>
+                                                    <span class="badge bg-primary-subtle text-primary border border-primary px-2 py-1 rounded-pill">Confirmed</span>
                                                 {% elif booking.status == 'Cancelled' %}
                                                     <span class="badge bg-danger-subtle text-danger border border-danger px-2 py-1 rounded-pill">Cancelled</span>
                                                 {% else %}
@@ -419,35 +365,23 @@
         </div>
     </div>
 </div>
-
-
-
-
 <div class="modal fade" id="addTrekModal" tabindex="-1" aria-labelledby="addTrekModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
-            <div class="modal-header bg-success text-white py-3" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
+            <div class="modal-header bg-primary text-white py-3" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
                 <h5 class="modal-title fw-bold" id="addTrekModalLabel">Create New Trek Route</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form action="{{ url_for('add_trek') }}" method="POST">
                 <div class="modal-body p-4 text-start">
-
-
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Trek Name</label>
                         <input type="text" class="form-control form-control-adventure" id="name" name="name" placeholder="e.g. Kedarkantha Trek" required>
                     </div>
-
-
                     <div class="mb-3">
                         <label for="location" class="form-label fw-semibold">Location</label>
                         <input type="text" class="form-control form-control-adventure" id="location" name="location" placeholder="e.g. Uttarkashi, Uttarakhand" required>
                     </div>
-
-
-                    
-
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="difficulty" class="form-label fw-semibold">Difficulty</label>
@@ -457,25 +391,16 @@
                                 <option value="Hard">Hard</option>
                             </select>
                         </div>
-
-
-
                         <div class="col-md-6 mb-3">
                             <label for="duration" class="form-label fw-semibold">Duration (Days)</label>
                             <input type="number" class="form-control form-control-adventure" id="duration" name="duration" min="1" max="30" value="5" required>
                         </div>
                     </div>
-
-
-
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="available_slots" class="form-label fw-semibold">Initial Slots</label>
                             <input type="number" class="form-control form-control-adventure" id="available_slots" name="available_slots" min="1" max="100" value="15" required>
                         </div>
-
-
-
                         <div class="col-md-6 mb-3">
                             <label for="status" class="form-label fw-semibold">Trek Status</label>
                             <select class="form-select form-select-adventure" id="status" name="status" required>
@@ -487,9 +412,6 @@
                             </select>
                         </div>
                     </div>
-
-
-
                     <div class="mb-3">
                         <label for="staff_id" class="form-label fw-semibold">Assign Trek Staff</label>
                         <select class="form-select form-select-adventure" id="staff_id" name="staff_id">
@@ -499,9 +421,6 @@
                             {% endfor %}
                         </select>
                     </div>
-
-
-
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="start_date" class="form-label fw-semibold">Start Date</label>
@@ -513,9 +432,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
                 <div class="modal-footer border-0 p-3 bg-light" style="border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-adventure-secondary">Create Route</button>
@@ -524,6 +440,5 @@
         </div>
     </div>
 </div>
-
 
 {% endblock %}

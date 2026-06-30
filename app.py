@@ -1,6 +1,6 @@
 from app_setup import app, db
 from models import User
-import routes  # registers the routes on the app
+import routes
 
 def seed_database():
     db.create_all()
@@ -9,7 +9,7 @@ def seed_database():
         admin = User(
             username='admin',
             password='admin',
-            name='System Administrator',
+            name='Admin',
             role='admin',
             contact='9999999999',
             is_active=True

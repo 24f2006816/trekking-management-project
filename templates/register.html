@@ -1,60 +1,32 @@
 {% extends 'base.html' %}
-
 {% block title %}Register - TrekFlow{% endblock %}
-
 {% block content %}
-<style>
-    body {
-        background: linear-gradient(rgba(45, 44, 44, 0.181), rgba(74, 72, 72, 0.621)), 
-                     no-repeat center center fixed;
-    }
-    .navbar-adventure {
-        background: rgba(0, 0, 0, 0.982);
-        backdrop-filter: blur(10px);
-        box-shadow: none;
-    }
-    .glass-container{
-        background: rgba(255, 255, 255,0.15);
-        backdrop-filter: blue(15px);
-        border-radius: 20px;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.25)
-    }
-</style>
-
 <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
     <div class="col-md-6 col-lg-5">
         <div class="card glass-container p-4 border-0">
             <div class="card-body text-dark">
                 <div class="text-center mb-4">
-                    <h2 class="fw-bold mt-2 text-success">Create Account</h2>
+                    <h2 class="fw-bold mt-2 text-primary">Create Account</h2>
                 </div>
-                
-                
                 <form action="{{ url_for('register') }}" method="POST">
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Full Name</label>
                         <div class="input-group">
-                            <input type="text" class="form-control form-control-adventure  bg-light" id="name" name="name" placeholder="Enter your Name" required>
+                            <input type="text" class="form-control form-control-adventure bg-light" id="name" name="name" placeholder="Enter your Name" required>
                         </div>
                     </div>
-
-
                     <div class="mb-3">
                         <label for="username" class="form-label fw-semibold">Username</label>
                         <div class="input-group">
                             <input type="text" class="form-control form-control-adventure bg-light" id="username" name="username" placeholder="Choose a username" required>
                         </div>
                     </div>
-
-                    
                     <div class="mb-3">
                         <label for="contact" class="form-label fw-semibold">Contact Details</label>
                         <div class="input-group">
-                            <input type="tel" class="form-control form-control-adventure  bg-light" id="contact" name="contact" placeholder="Mobile or Email address" required>
+                            <input type="tel" class="form-control form-control-adventure bg-light" id="contact" name="contact" placeholder="Mobile or Email address" required>
                         </div>
                     </div>
-
-
                     <div class="mb-3">
                         <label for="role" class="form-label fw-semibold">Join As</label>
                         <div class="input-group">
@@ -64,25 +36,18 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="mb-3">
                         <label for="password" class="form-label fw-semibold">Password</label>
                         <div class="input-group">
                             <input type="password" class="form-control form-control-adventure bg-light" id="password" name="password" placeholder="Create a password" required>
                         </div>
                     </div>
-
-                    
                     <div class="d-grid mb-3">
-                        <button type="submit" class="btn btn-adventure-primary btn-lg">
-                            Register
-                        </button>
+                        <button type="submit" class="btn btn-adventure-primary btn-lg">Register</button>
                     </div>
                 </form>
-                
-                
                 <div class="text-center mt-4">
-                    <p class="mb-0 text-muted">Already have an account ? <a href="{{ url_for('login') }}" class="text-success fw-bold text-decoration-none">Login here</a></p>
+                    <p class="mb-0 text-muted">Already have an account? <a href="{{ url_for('login') }}" class="text-primary fw-bold text-decoration-none">Login here</a></p>
                 </div>
             </div>
         </div>

@@ -133,7 +133,7 @@ def profile():
         session['name'] = user.name
         flash("Profile updated successfully!", "success")
         return redirect(url_for('user_dashboard'))
-        
+
     return render_template('profile.html', user=user)
 
 
@@ -175,6 +175,23 @@ def admin_dashboard():
     else:
         admin_trekkers = User.query.filter_by(role='trekker').all()
         admin_staff = User.query.filter_by(role='staff').all()
+    easy_count = Booking.query.join(Trek).filter(Trek.difficulty == 'Easy', Booking.status == 'Booked').count()
+    moderate_count = Booking.query.join(Trek).filter(Trek.difficulty == 'Moderate', Booking.status == 'Booked').count()
+    hard_count = Booking.query.join(Trek).filter(Trek.difficulty == 'Hard', Booking.status == 'Booked').count()
+    difficulty_stats = {
+        'Easy': easy_count,
+        'Moderate': moderate_count,
+        'Hard': hard_count
+    }
+
+    status_stats = {
+        'Open': Trek.query.filter_by(status='Open').count(),
+        'Closed': Trek.query.filter_by(status='Closed').count(),
+        'Completed': Trek.query.filter_by(status='Completed').count(),
+        'Approved': Trek.query.filter_by(status='Approved').count(),
+        'Pending': Trek.query.filter_by(status='Pending').count()
+    }
+
     all_bookings = Booking.query.order_by(Booking.id.desc()).all()
     staff_members = User.query.filter_by(role='staff', is_active=True).all()
     return render_template(
@@ -183,6 +200,8 @@ def admin_dashboard():
         total_users_staff=total_users_staff,
         total_bookings=total_bookings,
         trek_stats=trek_stats,
+        difficulty_stats=difficulty_stats,
+        status_stats=status_stats,
         admin_treks=admin_treks,
         admin_trekkers=admin_trekkers,
         admin_staff=admin_staff,
@@ -221,7 +240,7 @@ def add_trek():
     db.session.add(new_trek)
     db.session.commit()
     flash("New Trek route created successfully!", "success")
-    return redirect(url_for('admin_dashboard'))
+    
 
 
 
@@ -230,7 +249,7 @@ def add_trek():
 def edit_trek(id):
     trek = Trek.query.get_or_404(id)
     staff_members = User.query.filter_by(role='staff', is_active=True).all()
-    
+
     if request.method == 'POST':
         trek.name = request.form.get('name').strip()
         trek.location = request.form.get('location').strip()
@@ -244,8 +263,8 @@ def edit_trek(id):
         trek.end_date = request.form.get('end_date')
         db.session.commit()
         flash("Trek route updated successfully!", "success")
-        return redirect(url_for('admin_dashboard'))
         
+
     return render_template('edit_trek.html', trek=trek, staff_members=staff_members)
 
 
@@ -268,13 +287,13 @@ def toggle_user_status(id):
     user = User.query.get_or_404(id)
     if user.role == 'admin':
         flash("Cannot modify System Administrator status.", "danger")
-        return redirect(url_for('admin_dashboard'))       
+        return redirect(url_for('admin_dashboard'))
     user.is_active = not user.is_active
     db.session.commit()
     if user.role == 'staff' and user.is_active:
-        status_str = "approved and activated"
+        status_str = "approved or activate"
     else:
-        status_str = "activated" if user.is_active else "deactivated/blacklisted" 
+        status_str = "activated" if user.is_active else "blacklisted or deactivate"
     flash(f"User {user.name} has been {status_str}.", "info")
     return redirect(url_for('admin_dashboard'))
 
@@ -305,7 +324,7 @@ def staff_dashboard():
 @login_required(role='staff')
 def update_trek_staff(id):
     trek = Trek.query.get_or_404(id)
-    
+
     if trek.assigned_staff_id != session.get('user_id'):
         flash("Unauthorized. You are not assigned to manage this trek.", "danger")
         return redirect(url_for('staff_dashboard'))
@@ -332,10 +351,10 @@ def user_dashboard():
     if search_q:
         query = query.filter(Trek.name.like(f"%{search_q}%") | Trek.location.like(f"%{search_q}%"))
     if difficulty:
-        query = query.filter_by(difficulty=difficulty)      
+        query = query.filter_by(difficulty=difficulty)
     available_treks = query.all()
     user_bookings = Booking.query.filter_by(user_id=user_id).order_by(Booking.id.desc()).all()
-    booked_trek_ids = [b.trek_id for b in user_bookings if b.status == 'Booked']   
+    booked_trek_ids = [b.trek_id for b in user_bookings if b.status == 'Booked']
     return render_template(
         'user_dashboard.html',
         available_treks=available_treks,
@@ -385,7 +404,7 @@ def cancel_booking(id):
         booking.status = 'Cancelled'
         trek = Trek.query.get(booking.trek_id)
         if trek:
-            trek.available_slots += 1 
+            trek.available_slots += 1
         db.session.commit()
         flash(f"Booking for '{booking.trek.name}' has been cancelled.", "info")
     else:
