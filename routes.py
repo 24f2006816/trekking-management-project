@@ -193,7 +193,22 @@ def admin_dashboard():
         'Pending': Trek.query.filter_by(status='Pending').count()
     }
 
-    all_bookings = Booking.query.order_by(Booking.id.desc()).all()
+    booking_query = request.args.get('booking_q', '').strip()
+    if booking_query:
+        if booking_query.isdigit():
+            all_bookings = Booking.query.join(Trek).join(User).filter(
+                (Booking.id == int(booking_query)) | 
+                (Trek.name.like(f"%{booking_query}%")) | 
+                (User.name.like(f"%{booking_query}%"))
+            ).order_by(Booking.id.desc()).all()
+        else:
+            all_bookings = Booking.query.join(Trek).join(User).filter(
+                (Trek.name.like(f"%{booking_query}%")) | 
+                (User.name.like(f"%{booking_query}%")) |
+                (User.username.like(f"%{booking_query}%"))
+            ).order_by(Booking.id.desc()).all()
+    else:
+        all_bookings = Booking.query.order_by(Booking.id.desc()).all()
     staff_members = User.query.filter_by(role='staff', is_active=True).all()
     return render_template(
         'admin_dashboard.html',
@@ -210,7 +225,8 @@ def admin_dashboard():
         all_bookings=all_bookings,
         staff_members=staff_members,
         trek_q=trek_query,
-        user_q=user_query
+        user_q=user_query,
+        booking_q=booking_query
     )
 
 
