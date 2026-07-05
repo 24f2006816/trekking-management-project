@@ -210,6 +210,7 @@ def admin_dashboard():
     else:
         all_bookings = Booking.query.order_by(Booking.id.desc()).all()
     staff_members = User.query.filter_by(role='staff', is_active=True).all()
+    active_tab = request.args.get('tab', 'treks').strip()
     return render_template(
         'admin_dashboard.html',
         total_treks=total_treks,
@@ -226,7 +227,8 @@ def admin_dashboard():
         staff_members=staff_members,
         trek_q=trek_query,
         user_q=user_query,
-        booking_q=booking_query
+        booking_q=booking_query,
+        active_tab=active_tab
     )
 
 
@@ -258,6 +260,7 @@ def add_trek():
     db.session.add(new_trek)
     db.session.commit()
     flash("New Trek route created successfully!", "success")
+    return redirect(url_for('admin_dashboard', tab='treks'))
     
 
 
@@ -313,7 +316,8 @@ def toggle_user_status(id):
     else:
         status_str = "activated" if user.is_active else "blacklisted or deactivate"
     flash(f"User {user.name} has been {status_str}.", "info")
-    return redirect(url_for('admin_dashboard'))
+    target_tab = 'staff' if user.role == 'staff' else 'users'
+    return redirect(url_for('admin_dashboard', tab=target_tab))
 
 
 

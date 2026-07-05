@@ -56,22 +56,22 @@
             <div class="card-header bg-white border-0 pt-4 px-4">
                 <ul class="nav nav-tabs card-header-tabs" id="adminTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active fw-bold text-primary" id="treks-tab" data-bs-toggle="tab" data-bs-target="#treks-pane" type="button" role="tab" aria-controls="treks-pane" aria-selected="true">
+                        <button class="nav-link fw-bold text-primary {% if active_tab == 'treks' or not active_tab %}active{% endif %}" id="treks-tab" data-bs-toggle="tab" data-bs-target="#treks-pane" type="button" role="tab" aria-controls="treks-pane" aria-selected="{% if active_tab == 'treks' or not active_tab %}true{% else %}false{% endif %}">
                              Trek Routes
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-primary" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab" aria-controls="users-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary {% if active_tab == 'users' %}active{% endif %}" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button" role="tab" aria-controls="users-pane" aria-selected="{% if active_tab == 'users' %}true{% else %}false{% endif %}">
                             Trekkers 
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-primary" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff-pane" type="button" role="tab" aria-controls="staff-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary {% if active_tab == 'staff' %}active{% endif %}" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff-pane" type="button" role="tab" aria-controls="staff-pane" aria-selected="{% if active_tab == 'staff' %}true{% else %}false{% endif %}">
                             Trek Staff
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold text-primary" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-pane" type="button" role="tab" aria-controls="bookings-pane" aria-selected="false">
+                        <button class="nav-link fw-bold text-primary {% if active_tab == 'bookings' %}active{% endif %}" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-pane" type="button" role="tab" aria-controls="bookings-pane" aria-selected="{% if active_tab == 'bookings' %}true{% else %}false{% endif %}">
                              Booking History
                         </button>
                     </li>
@@ -79,15 +79,16 @@
             </div>
             <div class="card-body p-4">
                 <div class="tab-content" id="adminTabsContent">
-                    <div class="tab-pane fade show active" id="treks-pane" role="tabpanel" aria-labelledby="treks-tab" tabindex="0">
+                    <div class="tab-pane fade {% if active_tab == 'treks' or not active_tab %}show active{% endif %}" id="treks-pane" role="tabpanel" aria-labelledby="treks-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
                             <h4 class="fw-bold mb-0 text-primary">Manage Treks</h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
+                                <input type="hidden" name="tab" value="treks">
                                 <input type="hidden" name="user_q" value="{{ user_q }}">
                                 <input type="text" name="trek_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Trek Name or ID..." value="{{ trek_q }}">
                                 <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 {% if trek_q %}
-                                    <a href="{{ url_for('admin_dashboard', user_q=user_q) }}" class="btn btn-outline-secondary"></a>
+                                    <a href="{{ url_for('admin_dashboard', user_q=user_q, tab='treks') }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3"><i class="fa-solid fa-xmark"></i></a>
                                 {% endif %}
                             </form>
                         </div>
@@ -169,15 +170,16 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="users-pane" role="tabpanel" aria-labelledby="users-tab" tabindex="0">
+                    <div class="tab-pane fade {% if active_tab == 'users' %}show active{% endif %}" id="users-pane" role="tabpanel" aria-labelledby="users-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
                             <h4 class="fw-bold mb-0 text-primary">Manage Trekkers </h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
+                                <input type="hidden" name="tab" value="users">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
                                 <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Trekker..." value="{{ user_q }}">
                                 <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 {% if user_q %}
-                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q) }}" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i></a>
+                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q, tab='users') }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3"><i class="fa-solid fa-xmark"></i></a>
                                 {% endif %}
                             </form>
                         </div>
@@ -230,15 +232,16 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="staff-pane" role="tabpanel" aria-labelledby="staff-tab" tabindex="0">
+                    <div class="tab-pane fade {% if active_tab == 'staff' %}show active{% endif %}" id="staff-pane" role="tabpanel" aria-labelledby="staff-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
                             <h4 class="fw-bold mb-0 text-primary">Manage Trek Staff</h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
+                                <input type="hidden" name="tab" value="staff">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
                                 <input type="text" name="user_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Staff..." value="{{ user_q }}">
                                 <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 {% if user_q %}
-                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q) }}" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i></a>
+                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q, tab='staff') }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3"><i class="fa-solid fa-xmark"></i></a>
                                 {% endif %}
                             </form>
                         </div>
@@ -327,16 +330,17 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="bookings-pane" role="tabpanel" aria-labelledby="bookings-tab" tabindex="0">
+                    <div class="tab-pane fade {% if active_tab == 'bookings' %}show active{% endif %}" id="bookings-pane" role="tabpanel" aria-labelledby="bookings-tab" tabindex="0">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
                             <h4 class="fw-bold mb-0 text-primary">Booking Records</h4>
                             <form action="{{ url_for('admin_dashboard') }}" method="GET" class="d-flex gap-2">
+                                <input type="hidden" name="tab" value="bookings">
                                 <input type="hidden" name="trek_q" value="{{ trek_q }}">
                                 <input type="hidden" name="user_q" value="{{ user_q }}">
                                 <input type="text" name="booking_q" class="form-control form-control-adventure" style="width: 250px;" placeholder="Search Booking, Trek, or User..." value="{{ booking_q or '' }}">
                                 <button type="submit" class="btn btn-adventure-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 {% if booking_q %}
-                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q, user_q=user_q) }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3"><i class="fa-solid fa-xmark"></i></a>
+                                    <a href="{{ url_for('admin_dashboard', trek_q=trek_q, user_q=user_q, tab='bookings') }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3"><i class="fa-solid fa-xmark"></i></a>
                                 {% endif %}
                             </form>
                         </div>
