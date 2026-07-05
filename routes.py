@@ -143,7 +143,8 @@ def profile():
 @login_required(role='admin')
 def admin_dashboard():
     total_treks = Trek.query.count()
-    total_users_staff = User.query.filter(User.role != 'admin').count()
+    total_trekkers = User.query.filter_by(role='trekker', is_active=True).count()
+    total_staff = User.query.filter_by(role='staff', is_active=True).count()
     total_bookings = Booking.query.count()
     treks = Trek.query.all()
     trek_stats = []
@@ -197,7 +198,8 @@ def admin_dashboard():
     return render_template(
         'admin_dashboard.html',
         total_treks=total_treks,
-        total_users_staff=total_users_staff,
+        total_trekkers=total_trekkers,
+        total_staff=total_staff,
         total_bookings=total_bookings,
         trek_stats=trek_stats,
         difficulty_stats=difficulty_stats,
