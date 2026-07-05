@@ -84,6 +84,7 @@ def register():
         username = request.form.get('username').strip()
         password = request.form.get('password').strip()
         name = request.form.get('name').strip()
+        email = request.form.get('email', "").strip()
         contact = request.form.get('contact').strip()
         role = request.form.get('role', 'trekker').strip()
         if role not in ['trekker', 'staff']:
@@ -99,6 +100,7 @@ def register():
             name=name,
             role=role,
             contact=contact,
+            email = email,
             is_active=is_active
         )
         db.session.add(new_user)

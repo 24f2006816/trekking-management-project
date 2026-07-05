@@ -9,6 +9,7 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=False)
     role = db.Column(db.String(20), nullable=False)
     contact = db.Column(db.String(20), nullable=True)
+    email = db.Column(db.String(120), nullable=True)
     is_active = db.Column(db.Boolean, default=True)
 
 class Trek(db.Model):
